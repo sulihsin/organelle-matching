@@ -1,0 +1,45 @@
+<div id="game-screen" style="display:none;">
+  <!-- 加在這裡！ -->
+  <div id="scoreboard">
+    <span id="timer">時間：0 秒</span>
+    <span id="plus-time"></span>
+  </div>
+  <div class="game-board" style="position:relative;">
+    <svg id="match-lines" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;"></svg>
+    <div class="row" id="image-row"></div>
+    <div class="row" id="name-row"></div>
+    <div class="row" id="function-row"></div>
+  </div>
+</div>
+</div>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>胞器連連看</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="start-screen">
+    <div class="center-content">
+      <h1>胞器連連看</h1>
+      <button id="start-btn">START</button>
+    </div>
+  </div>
+  <div id="game-screen" style="display:none">
+    <div id="scoreboard">
+      <span id="timer">時間：0 秒</span>
+      <span id="plus-time"></span>
+    </div>
+    <div class="game-board">
+      <div class="row" id="image-row"></div>
+      <div class="row" id="name-row"></div>
+      <div class="row" id="function-row"></div>
+    </div>
+  </div>
+  <audio id="audio-correct" src="assets/audio/correct.mp3"></audio>
+  <audio id="audio-wrong" src="assets/audio/wrong.mp3"></audio>
+  <script src="game.js"></script>
+</body>
+</html>

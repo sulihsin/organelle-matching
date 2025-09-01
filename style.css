@@ -1,0 +1,235 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: "Noto Sans TC", Arial, sans-serif;
+  background: #f5f5ff;
+}
+
+body, #start-screen, #game-screen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+#start-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.center-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#start-screen h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+}
+
+#start-btn {
+  font-size: 2rem;
+  padding: 0.8em 2em;
+  border-radius: 2em;
+  border: none;
+  background: #4bcfa2;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 6px 24px #0001;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#start-btn:hover {
+  background: #43b88f;
+}
+
+#game-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+#scoreboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  height: 7vh;
+  min-height: 35px;
+  gap: 20px;
+}
+
+#timer {
+  color: #179c1a;
+  font-weight: bold;
+}
+#plus-time {
+  color: #e33;
+  font-weight: bold;
+  font-size: 1.3em;
+  margin-left: 1em;
+  opacity: 0;
+  display: inline-block;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.game-board {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 85vh;
+  justify-content: center;
+  gap: 2vh;
+  width: 100vw;
+  box-sizing: border-box;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+  width: 100vw;
+  min-height: 72px;
+  height: 20vh;
+  box-sizing: border-box;
+}
+
+.img-btn {
+  width: 9vw;
+  max-width: 100px;
+  min-width: 58px;
+  height: 9vw;
+  max-height: 100px;
+  min-height: 58px;
+  border: 2px solid #aaa;
+  border-radius: 13px;
+  background: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+  object-fit: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.img-btn img {
+  max-width: 90%;
+  max-height: 90%;
+  display: block;
+}
+
+.name-btn, .func-btn {
+  padding: 0.6em 1em;
+  border: 2px solid #aaa;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: clamp(0.85rem, 2.1vw, 1.15rem);
+  user-select: none;
+  transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+  min-width: 95px;
+  text-align: center;
+  max-width: 20vw;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.35;
+}
+
+.selected {
+  border: 2px solid #ff0;
+  background: #fffae0;
+  box-shadow: 0 0 8px #ff0;
+}
+.correct {
+  border: 2px solid #2c6;
+  background: #e6ffe6;
+  box-shadow: 0 0 8px #2c6;
+}
+.wrong {
+  border: 2px solid #e33;
+  background: #ffeaea;
+  box-shadow: 0 0 8px #e33;
+}
+
+@media (max-width: 900px) {
+  .img-btn, .img-btn img {
+    width: 14vw;
+    height: 14vw;
+    max-width: 62px;
+    max-height: 62px;
+  }
+  .name-btn, .func-btn {
+    font-size: clamp(0.8rem, 2.2vw, 1.05rem);
+    min-width: 76px;
+    max-width: 30vw;
+    padding: 0.2em 0.2em;
+  }
+  .row {
+    min-height: 46px;
+    height: 14vh;
+    gap: 1vw;
+  }
+}
+@media (max-width: 600px) {
+  #scoreboard {
+    font-size: 1em;
+    min-height: 26px;
+  }
+  .game-board {
+    gap: 2vw;
+  }
+  .img-btn, .img-btn img {
+    width: 16vw;
+    height: 16vw;
+    max-width: 44px;
+    max-height: 44px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+  .name-btn, .func-btn {
+    font-size: clamp(0.76rem, 3vw, 0.97rem);
+    min-width: 48px;
+    max-width: 38vw;
+    padding: 0.2em 0.2em;
+  }
+  .row {
+    min-height: 30px;
+    height: 10vh;
+    gap: 0.7vw;
+  }
+}
+@media (max-height: 600px) {
+  .game-board {
+    gap: 0.6vh;
+  }
+  .row {
+    height: 7vh;
+    min-height: 20px;
+  }
+}
+#match-lines {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.row {
+  position: relative;
+}
